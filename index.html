@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz Game</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bubbles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<header class="top">
+  <h1>Quiz Game</h1>
+  <button id="themeBtn" type="button" aria-label="Switch light/dark theme">Theme</button>
+</header>
+
+<main>
+  <!-- 1. LOGIN -->
+  <section id="login" class="page active">
+    <div class="hero" aria-hidden="true"><b>?</b><b>!</b><b>?</b></div>
+    <h2>Enter your name</h2>
+    <p class="muted">Your name appears on the leaderboard and your certificate.</p>
+    <input id="playerName" type="text" maxlength="20" placeholder="Your name" autocomplete="off">
+    <p id="loginError" class="error" role="alert"></p>
+    <button id="loginBtn" class="primary" type="button">Continue</button>
+  </section>
+
+  <!-- 2. SETUP -->
+  <section id="setup" class="page">
+    <h2>Choose your quiz</h2>
+    <label for="category">Category</label>
+    <select id="category">
+      <option>General Knowledge</option>
+      <option>Science</option>
+      <option>Computers</option>
+    </select>
+    <label for="difficulty">Difficulty</label>
+    <select id="difficulty">
+      <option>Easy</option>
+      <option>Medium</option>
+      <option>Hard</option>
+    </select>
+    <p class="muted">10 seconds per question. Wrong answers cost 0.25 marks.</p>
+    <button id="startBtn" class="primary" type="button">Start quiz</button>
+    <h3>Top 5 scores</h3>
+    <ol id="boardSetup" class="board"></ol>
+  </section>
+
+  <!-- 3. QUIZ -->
+  <section id="quiz" class="page">
+    <div class="stats">
+      <span id="qCount">Question 1 of 5</span>
+      <span id="scoreLive">Score 0</span>
+      <span id="timer" class="timer">10</span>
+    </div>
+    <div class="bar"><div id="progress"></div></div>
+    <h2 id="question"></h2>
+    <div id="options" class="options"></div>
+    <p id="hint" class="hint" hidden></p>
+    <div class="lifelines">
+      <button id="fiftyBtn" type="button">50-50</button>
+      <button id="hintBtn" type="button">Hint</button>
+      <button id="skipBtn" type="button">Skip</button>
+    </div>
+  </section>
+
+  <!-- 4. RESULT -->
+  <section id="result" class="page">
+    <h2>Quiz complete</h2>
+    <p id="resultLine" class="big"></p>
+    <p id="gradeLine"></p>
+    <div class="row">
+      <button id="certBtn" type="button">View certificate</button>
+      <button id="restartBtn" class="primary" type="button">Play again</button>
+    </div>
+    <h3>Top 5 scores</h3>
+    <ol id="boardResult" class="board"></ol>
+  </section>
+
+  <!-- Certificate -->
+  <section id="certificate" class="page">
+    <div class="cert">
+      <p>Certificate of Achievement</p>
+      <h2 id="certName"></h2>
+      <p id="certText"></p>
+      <p id="certDate" class="muted"></p>
+    </div>
+    <div class="row no-print">
+      <button id="printBtn" class="primary" type="button">Print / save as PDF</button>
+      <button id="backBtn" type="button">Back</button>
+    </div>
+  </section>
+</main>
+
+
+
+
+<script src="script.js"></script>
+</body>
+</html>
